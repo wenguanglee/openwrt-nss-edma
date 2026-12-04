@@ -89,7 +89,29 @@ jobs:
       - name: Build experimental image
         run: |
           set -o pipefail
-          make -j$(nproc) V=s 2>&1 | tee build.log
+
+          if make -j$(nproc) V=s > build.log 2>&1; then
+            echo "Build successful"
+            tail -n 30 build.log
+          else
+            echo "===== BUILD FAILED ====="
+
+            echo "===== ERROR DETAILS ====="
+            grep -inE \
+              'fatal error:|error:|Error [0-9]+|No space left|Killed|failed|undefined reference' \
+              build.log | tail -n 100 || true
+
+            echo "===== LAST 200 LINES ====="
+            tail -n 200 build.log
+
+            echo "===== DISK SPACE ====="
+            df -h
+
+            echo "===== MEMORY ====="
+            free -h
+
+            exit 1
+          fi
 
       - name: Inspect images
         run: |
