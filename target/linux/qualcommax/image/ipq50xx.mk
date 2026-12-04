@@ -166,6 +166,8 @@ define Device/cmcc_pz-l8
 endef
 TARGET_DEVICES += cmcc_pz-l8
 
+
+
 define Device/cmcc_rax3000q
 	$(call Device/FitImage)
 	$(call Device/UbiFit)
@@ -177,8 +179,12 @@ define Device/cmcc_rax3000q
 	PAGESIZE := 2048
 	IMAGE_SIZE := 59392k
 	NAND_SIZE := 128m
+
+	KERNEL_INITRAMFS = kernel-bin | libdeflate-gzip | fit gzip $$(KDIR)/image-$$(DEVICE_DTS).dtb
 endef
 TARGET_DEVICES += cmcc_rax3000q
+
+
 
 define Device/cudy_p5
 	$(call Device/FitImageLzma)
