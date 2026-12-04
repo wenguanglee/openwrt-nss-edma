@@ -321,36 +321,24 @@
 //256M RAM is too small for ath11k, so WiFi is disabled to prevent OOM.
 
 &q6v5_wcss {
-	status = "disabled";
+	status = "okay";
 	/* The QCN6102 radio should map to UPD ID 2. Without       */
 	/* bootargs, the firmware will expect it to be on UPD ID 3 */
-
+/*
 	boot-args = </*       type: */ 0x2 /* PCIE1 */
 		     /*     length: */ 4
 		     /*      PD id: */ 2
 		     /* reset GPIO: */ 27
 		     /*   reserved: */ 0 0>;
-
+*/
 };
 
 &wifi {
-	// IPQ5018
-	status = "disabled";
-
-	qcom,rproc = <&q6_wcss_pd1>;
-	qcom,calibration-variant = "CMCC-RAX3000Q";
-	qcom,ath11k-fw-memory-mode = <1>;
-	qcom,bdf-addr = <0x4c400000>;
+    status = "okay";
+    qcom,ath11k-fw-memory-mode = <2>;
 };
 
 &wifi1 {
-	// QCN6102 5G
-	status = "disabled";
-
-	qcom,rproc = <&q6_wcss_pd2>;
-	qcom,userpd-subsys-name = "q6v5_wcss_userpd2";
-	qcom,calibration-variant = "CMCC-RAX3000Q";
-	qcom,ath11k-fw-memory-mode = <1>;
-	qcom,bdf-addr = <0x4d100000>;
-	qcom,m3-dump-addr = <0x4df00000>;
+    status = "okay";
+    qcom,ath11k-fw-memory-mode = <2>;
 };
