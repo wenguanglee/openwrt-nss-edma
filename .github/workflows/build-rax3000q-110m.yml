@@ -66,6 +66,17 @@ jobs:
 
           make defconfig
 
+          echo "===== VERIFY WIFI CONFIG ====="
+
+          grep -q '^CONFIG_PACKAGE_ath11k-firmware-ipq5018-qcn6122=y$' .config
+          grep -q '^CONFIG_PACKAGE_MAC80211_NSS_SUPPORT=y$' .config
+          grep -q '^CONFIG_ATH11K_NSS_SUPPORT=y$' .config
+          grep -q '^CONFIG_NSS_DRV_WIFIOFFLOAD_ENABLE=y$' .config
+          
+          echo "===== WIFI AND NSS CONFIG ====="
+          
+          grep -iE '^CONFIG_.*(ath11k|qcn6122|nss|wpad|zram).*=[ym]$' .config
+
           # Verify essential configuration
           grep -q '^CONFIG_TARGET_qualcommax_ipq50xx_DEVICE_cmcc_rax3000q=y$' .config
           grep -q '^CONFIG_NSS_MEM_PROFILE_LOW=y$' .config
